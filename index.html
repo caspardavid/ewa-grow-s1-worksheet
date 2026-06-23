@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Worksheet · Clínica de Oportunidad de Negocio — EWA Grow</title>
+<style>
+:root{
+  --navy:#000B3D; --blue:#224BA0; --red:#F1595C; --teal:#00AE88; --yellow:#F9B937;
+  --line:#c7cee2; --muted:#5b6480;
+  --font-head:Georgia,serif; --font-body:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:var(--font-body); color:var(--navy); background:#eef1f8; padding:0 0 40px;}
+
+/* ---------- toolbar (screen only) ---------- */
+.toolbar{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff;
+  display:flex; align-items:center; gap:16px; padding:11px 22px; box-shadow:0 2px 10px rgba(0,0,0,.18);}
+.toolbar .tb-title{font-family:var(--font-head); font-weight:700; font-size:17px;}
+.toolbar .tb-status{font-size:12.5px; color:#9fb0e6; min-width:150px;}
+.toolbar .spacer{flex:1;}
+.toolbar button{font-family:var(--font-body); font-size:13.5px; font-weight:700; cursor:pointer;
+  border:none; border-radius:7px; padding:9px 15px; background:var(--yellow); color:var(--navy); transition:filter .15s;}
+.toolbar button:hover{filter:brightness(1.07);}
+.toolbar button.ghost{background:transparent; color:#fff; border:1px solid #44508c;}
+.toolbar button.ghost:hover{background:#141d4d;}
+.toolbar button.danger{color:#ffb8b9; border-color:#5b3a52;}
+
+.wrap{padding:18px;}
+.sheet{background:#fff; max-width:920px; margin:0 auto; padding:28px 34px;
+  box-shadow:0 4px 24px rgba(0,0,0,.08); border-radius:6px;}
+.head{border-bottom:3px solid var(--navy); padding-bottom:12px;}
+.head .tag{font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--blue); font-weight:700;}
+.head h1{font-family:var(--font-head); font-size:27px; line-height:1.05; margin-top:4px;}
+.head .brand{float:right; font-family:var(--font-head); font-weight:700; font-size:18px; color:var(--navy);}
+.head .intro{font-size:12.5px; color:var(--muted); margin-top:8px; font-style:italic; max-width:640px;}
+.head .name{font-size:12.5px; color:var(--muted); margin-top:12px; display:flex; gap:24px; align-items:center; flex-wrap:wrap;}
+
+.section-label{font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700; color:#fff;
+  background:var(--blue); border-radius:6px; padding:7px 12px; margin:20px 0 4px;}
+.section-label.s2{background:var(--red);} .section-label.s3{background:var(--teal);} .section-label.s4{background:var(--navy);}
+.section-label .t{font-size:10.5px; font-weight:400; letter-spacing:.5px; text-transform:none; opacity:.92; margin-left:6px;}
+.q{font-size:13.5px; font-weight:700; color:var(--navy); margin:12px 0 4px;}
+
+/* ---------- editable fields ---------- */
+.field{display:block; width:100%; font-family:var(--font-body); font-size:13.5px; color:var(--navy);
+  background:#f7f9fe; border:1px solid #d7deef; border-radius:6px; padding:8px 10px; resize:none; line-height:1.45;}
+.field:focus{outline:none; border-color:var(--blue); background:#fff; box-shadow:0 0 0 2px rgba(34,75,160,.14);}
+.field.sm{height:46px;} .field.md{height:58px;}
+.hf{border:none; border-bottom:1px solid var(--line); background:transparent; font-family:var(--font-body);
+  font-size:13px; color:var(--navy); padding:2px 4px;}
+.hf:focus{outline:none; border-bottom:1px solid var(--blue);}
+.hf.proj{width:240px;} .hf.name{width:200px;}
+
+/* assumptions table */
+table{border-collapse:collapse; width:100%; margin-top:6px;}
+th{background:var(--red); color:#fff; font-size:11px; letter-spacing:.5px; text-transform:uppercase;
+  text-align:left; padding:7px 10px; font-weight:700;}
+td{border:1px solid #e2e6f2; padding:6px; vertical-align:top; width:33.33%;}
+td .field{background:#fff; height:62px;}
+.ladder{font-size:11.5px; color:var(--muted); font-style:italic; margin-top:7px;}
+
+/* VP template */
+.stmt{border:1px dashed var(--blue); border-radius:10px; padding:13px 15px; margin-top:6px; background:#fbfcff;}
+.stmt p{font-size:14px; line-height:2.0;}
+.chip{background:#fff4d6; border-bottom:1px solid var(--yellow); padding:0 6px; font-weight:700; color:var(--navy);}
+.writebox{margin-top:10px;}
+
+/* peer feedback grid */
+table.grid td{width:auto;}
+table.grid th{background:var(--teal);}
+table.grid .crit{width:46%; font-size:12.5px; padding:8px 10px; color:var(--navy);}
+table.grid .yn{width:14%;} table.grid .yn .field{height:30px; text-align:center;}
+table.grid .notes .field{height:30px;}
+.commit{border:2px solid var(--yellow); border-radius:10px; padding:11px 14px; margin-top:16px; background:#fffdf4;}
+.commit b{color:var(--navy); text-transform:uppercase; letter-spacing:.5px; font-size:11.5px;}
+.commit .sub{font-size:11.5px; color:var(--muted); margin:3px 0 6px;}
+
+.foot{display:flex; justify-content:space-between; margin-top:18px; font-size:10.5px; color:var(--muted);
+  border-top:1px solid var(--line); padding-top:8px;}
+
+@media print{
+  .no-print{display:none !important;}
+  body{background:#fff; padding:0;}
+  .wrap{padding:0;}
+  .sheet{box-shadow:none; max-width:none; border-radius:0; padding:5mm 9mm;}
+  @page{size:A4 portrait; margin:8mm;}
+  .field{background:#fff; border:1px solid #e3e8f4; box-shadow:none;}
+  td .field{height:54px;}
+  .section-label{margin:13px 0 4px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== toolbar ===== -->
+<div class="toolbar no-print">
+  <span class="tb-title">Clínica de Oportunidad · Worksheet</span>
+  <span class="tb-status" id="status">Escribe donde quieras — se guarda en este navegador</span>
+  <span class="spacer"></span>
+  <button onclick="downloadPDF()">⤓ Descargar PDF</button>
+  <button class="ghost" onclick="saveCopy()">Guardar copia rellenada (.html)</button>
+  <button class="ghost danger" onclick="clearAll()">Borrar</button>
+</div>
+
+<div class="wrap">
+<div class="sheet">
+  <div class="head">
+    <div class="brand">EWA Grow · Esade</div>
+    <div class="tag">EWA Grow España 2026 · Módulo 1 — Business Skills</div>
+    <h1>Worksheet · Clínica de Oportunidad de Negocio</h1>
+    <div class="intro">Trabaja sobre tu propio proyecto. Sales de hoy con un ICP afinado, tus supuestos de mayor riesgo y una propuesta de valor revisada.</div>
+    <div class="name">Nombre: <input class="hf name" id="f_name" data-field>　Proyecto: <input class="hf proj" id="f_project" data-field></div>
+  </div>
+
+  <!-- PARTE 1 -->
+  <div class="section-label">Parte 1 · ICP y segmentación<span class="t">⏱ 15 min · individual</span></div>
+  <div class="q">¿Quién es tu cliente ideal (ICP)? Descríbelo con detalle (rol, contexto, tamaño…).</div>
+  <textarea class="field sm" id="f_icp" data-field></textarea>
+  <div class="q">¿Cuál es tu segmento prioritario AHORA? (no «todo el mercado»)</div>
+  <textarea class="field sm" id="f_segmento" data-field></textarea>
+  <div class="q">¿Qué «job to be done» le resuelves? ¿Qué intenta lograr?</div>
+  <textarea class="field sm" id="f_jtbd" data-field></textarea>
+  <div class="q">¿Dónde encuentras a este cliente? (canales, comunidades, eventos…)</div>
+  <textarea class="field sm" id="f_canales" data-field></textarea>
+
+  <!-- PARTE 2 -->
+  <div class="section-label s2">Parte 2 · Supuestos y evidencia<span class="t">⏱ 10 min · individual</span></div>
+  <table>
+    <tr><th>Supuesto de mayor riesgo</th><th>¿Qué evidencia tengo ya?</th><th>Cómo testearlo (barato/rápido)</th></tr>
+    <tr><td><textarea class="field" id="f_sup1" data-field></textarea></td><td><textarea class="field" id="f_ev1" data-field></textarea></td><td><textarea class="field" id="f_test1" data-field></textarea></td></tr>
+    <tr><td><textarea class="field" id="f_sup2" data-field></textarea></td><td><textarea class="field" id="f_ev2" data-field></textarea></td><td><textarea class="field" id="f_test2" data-field></textarea></td></tr>
+    <tr><td><textarea class="field" id="f_sup3" data-field></textarea></td><td><textarea class="field" id="f_ev3" data-field></textarea></td><td><textarea class="field" id="f_test3" data-field></textarea></td></tr>
+  </table>
+  <div class="ladder">Escalera de evidencia: opinión → conversación → comportamiento → dinero. Sube un peldaño con el test más barato posible.</div>
+
+  <!-- PARTE 3 -->
+  <div class="section-label s3">Parte 3 · Propuesta de valor<span class="t">⏱ 10 min · individual</span></div>
+  <div class="stmt">
+    <p>Para <span class="chip">cliente ideal</span> que <span class="chip">necesidad / problema</span>,
+    <span class="chip">tu producto</span> es un <span class="chip">categoría</span> que
+    <span class="chip">beneficio clave</span>, a diferencia de <span class="chip">alternativa actual</span>.</p>
+  </div>
+  <div class="writebox">
+    <div class="q">Tu propuesta de valor revisada, en UNA frase natural:</div>
+    <textarea class="field md" id="f_vp" data-field></textarea>
+  </div>
+
+  <!-- PARTE 4 -->
+  <div class="section-label s4">Parte 4 · Peer feedback grid<span class="t">breakout en tríos · ~8 min por fundadora</span></div>
+  <table class="grid">
+    <tr><th class="crit">Criterio</th><th class="yn">¿Sí / No?</th><th class="notes">Notas para mejorar</th></tr>
+    <tr><td class="crit">¿El problema está claro y es relevante?</td><td class="yn"><input class="field" id="f_g1" data-field></td><td class="notes"><input class="field" id="f_n1" data-field></td></tr>
+    <tr><td class="crit">¿Hay evidencia real, o solo opinión?</td><td class="yn"><input class="field" id="f_g2" data-field></td><td class="notes"><input class="field" id="f_n2" data-field></td></tr>
+    <tr><td class="crit">¿El cliente ideal es concreto (no «todos»)?</td><td class="yn"><input class="field" id="f_g3" data-field></td><td class="notes"><input class="field" id="f_n3" data-field></td></tr>
+    <tr><td class="crit">¿Se entiende la diferenciación / USP?</td><td class="yn"><input class="field" id="f_g4" data-field></td><td class="notes"><input class="field" id="f_n4" data-field></td></tr>
+    <tr><td class="crit">¿Pagaría el cliente descrito?</td><td class="yn"><input class="field" id="f_g5" data-field></td><td class="notes"><input class="field" id="f_n5" data-field></td></tr>
+  </table>
+  <div class="commit">
+    <b>Mi compromiso</b>
+    <div class="sub">¿Qué supuesto vas a probar antes de la próxima sesión (30 jun)?</div>
+    <textarea class="field sm" id="f_commit" data-field></textarea>
+  </div>
+
+  <div class="foot">
+    <span>EWA Grow España 2026 · Esade · Sesión 1 — Clínica de Oportunidad de Negocio</span>
+    <span>Do Good. Do Better.</span>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  var KEY='ewa-grow-s1-worksheet-v1';
+  var fields=function(){ return [].slice.call(document.querySelectorAll('[data-field]')); };
+  function collect(){ var o={}; fields().forEach(function(el){ o[el.id]=el.value; }); return o; }
+  function populate(d){ if(!d) return; fields().forEach(function(el){ if(d[el.id]!=null) el.value=d[el.id]; }); }
+  var status=document.getElementById('status'), t;
+  function flash(msg){ status.textContent=msg; }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(collect())); flash('Cambios guardados ✓'); }
+    catch(e){ flash('Guardado en la página (almacenamiento bloqueado)'); }
+  }
+  var seed=window.__SEED__;
+  if(!seed){ try{ seed=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){} }
+  populate(seed);
+  document.addEventListener('input', function(e){
+    if(!e.target.matches('[data-field]')) return;
+    flash('Guardando…'); clearTimeout(t); t=setTimeout(save, 400);
+  });
+
+  window.downloadPDF=function(){ window.print(); };
+
+  function download(content, filename, type){
+    var blob=new Blob([content],{type:type});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(url); }, 100);
+  }
+  window.saveCopy=function(){
+    save();
+    var data=JSON.stringify(collect());
+    var clone=document.documentElement.cloneNode(true);
+    clone.querySelectorAll('script[data-seed]').forEach(function(n){ n.remove(); });
+    var st=clone.querySelector('#status'); if(st) st.textContent='Copia guardada cargada';
+    var seedEl=document.createElement('script'); seedEl.setAttribute('data-seed','');
+    seedEl.textContent='window.__SEED__='+data+';';
+    clone.querySelector('head').appendChild(seedEl);
+    download('<!DOCTYPE html>\n'+clone.outerHTML, 'worksheet-clinica-oportunidad-rellenado.html', 'text/html;charset=utf-8');
+    flash('Copia rellenada descargada ✓');
+  };
+  window.clearAll=function(){
+    if(!confirm('¿Borrar todas tus respuestas en este worksheet?')) return;
+    fields().forEach(function(el){ el.value=''; });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    flash('Borrado');
+  };
+})();
+</script>
+</body>
+</html>
